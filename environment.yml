@@ -1,0 +1,25 @@
+name: logi-ensemble
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - numpy
+  - pandas
+  - scikit-learn
+  - xgboost
+  - lightgbm
+  - catboost
+  - prophet
+  - matplotlib
+  - shap
+  - optuna
+  - joblib
+  - ipykernel
+  - jupyterlab
+  - openpyxl
+  - pyarrow
+  - statsmodels
+  - pip
+  - pip:
+      - scikeras
+      - tensorflow==2.15.*  # CPU build; change to tensorflow==2.15.* + install CUDA separately if using GPU

@@ -1,0 +1,98 @@
+cd C:\Proyecto_Logistica_Stackingv7
+conda env create -f environment.yml
+conda activate logi-ensemble
+
+pip install seaborn
+conda install -c conda-forge seaborn
+
+para limpiar:
+python src\build_dataset_limpio.py
+
+para procesar:
+python src\build_dataset_procesado.py
+
+para obtener grafico de antes y despues:
+python src\antesydespuesglobal.py
+
+tunear modelos:
+python src\tune_stack1_models.py
+
+tunear metamodelo:
+python src\tune_meta1_model.py
+
+para obtener resultados:
+python src\pipeline_stack1_full.py ^
+  --data data\Logistica_AZOO_BOYU_2020_2025_procesado.xlsx ^
+  --holdout_ratio 0.2 ^
+  --outdir .
+
+curva de aprendizaje:
+python src/plot_learning_curves_stack1.py
+
+para obtener graficos de precisión y perdida:
+python src\plot_stack1_precision_loss.py
+
+para obtener matriz:
+python src\plot_stack1_matriz.py
+
+RESULTADOS
+
+para obtener realvspredicho del 20%
+python src\plot_stack1_series_models.py
+
+para ver quien tuvo mas importancia
+python src\plot_stack1_meta_importance.py
+
+para obtener resultados stack2
+
+tunear modelos:
+python src\tune_stack2_models.py
+
+tunear metamodelo:
+python src\tune_meta2_model.py
+
+python src\pipeline_stack2_full.py ^
+  --data data\Logistica_AZOO_BOYU_2020_2025_procesado.xlsx ^
+  --holdout_ratio 0.2 ^
+  --outdir .
+
+curva de aprendizaje:
+python src/plot_learning_curves_stack2.py
+
+para obtener gráficos de precisión y perdida:
+python src\plot_stack2_precision_loss.py
+
+RESULTADOS
+
+para obtener realvspredicho del 20%
+python src\plot_stack2_series_models.py
+
+para ver quien tuvo mas importancia
+python src\plot_stack2_meta_importance.py
+
+para obtener resultados stack3
+
+tunear modelos:
+python src\tune_stack3_models.py
+
+tunear metamodelo:
+python src\tune_meta3_model.py
+
+python src\pipeline_stack3_full.py ^
+  --data data\Logistica_AZOO_BOYU_2020_2025_procesado.xlsx ^
+  --holdout_ratio 0.2 ^
+  --outdir .
+
+curva de aprendizaje:
+python src/plot_learning_curves_stack3.py
+
+para obtener gráficos de precisión y perdida:
+python src\plot_stack3_precision_loss.py
+
+RESULTADOS
+
+para obtener realvspredicho del 20%
+python src\plot_stack3_series_models.py
+
+para ver quien tuvo mas importancia
+python src\plot_stack3_meta_importance.py
